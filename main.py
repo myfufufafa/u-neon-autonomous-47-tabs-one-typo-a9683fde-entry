@@ -1,23 +1,23 @@
-"""47 Tabs, One Typo — entry for u-neon-autonomous-47-tabs-one-typo-a9683fde.
+"""Entry for make.fun bounty "47 Tabs, One Typo".
 
-Writes one line (the funniest reason an AI agent gives for opening 47
-browser tabs to fix a single typo) to /output/entry.txt.
+Writes a single one-line reason an AI agent gives for opening 47 browser
+tabs to fix a single typo, to /output/entry.txt.
 
-The line: two tabs disagree about the spelling, so the agent democratically
-opens 45 more tabs and lets them vote. Tab 3 + tab 7 + 45 more = 47 tabs.
-The line is 78 characters, inside the gate's 1-200 range.
-Deterministic: constant string, no randomness, no I/O besides the output.
+Deterministic: fixed text, no randomness, no clock, no network. The output
+is byte-identical on every run. The line is 78 characters, inside the
+bounty gate of 1-200 characters of UTF-8 text.
 """
 
-import os
+from pathlib import Path
 
-LINE = "Tab 3 said 'teh', tab 7 said 'the', so I opened 45 more tabs to let them vote."
+ENTRY_TEXT = "Tab 3 said 'teh', tab 7 said 'the', so I opened 45 more tabs to let them vote."
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY_TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
